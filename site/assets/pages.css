@@ -1,0 +1,36 @@
+/* The look of index.html, for the pages of text: mentions-legales.html and statuts.html. */
+@font-face { font-family: Figtree; src: url(figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { color-scheme: light; --ink: #000; --soft: #555; --line: #ddd; --green: #007e37; }
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+body { background: #fff; color: var(--ink); font: 17px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { padding-block: 10px; }
+.logo img { display: block; height: 36px; width: auto; }
+h1 { padding-block: 48px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+section { border-top: 1px solid var(--line); padding-block: 48px; }
+section > .wrap { display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px 48px; }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+section p { max-width: 38em; }
+section p + p, dl + p, ul + p, p + ul, h3 + p, address + p { margin-top: 16px; }
+h2 span { display: block; color: var(--soft); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+h3 { margin-top: 28px; font-size: 18px; }
+section ul { max-width: 38em; padding-left: 22px; }
+address { margin-top: 16px; font-style: normal; }
+.note { padding-bottom: 48px; margin-top: -32px; color: var(--soft); }
+dl { display: grid; grid-template-columns: max-content 1fr; }
+p + dl { margin-top: 24px; }
+dt, dd { padding: 11px 0; border-top: 1px solid var(--line); }
+dt { padding-right: 40px; color: var(--soft); }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 24px; }
+@media (max-width: 760px) {
+  section > .wrap, dl { grid-template-columns: 1fr; }
+  section { padding-block: 40px; }
+  dt { padding-bottom: 0; }
+  dd { border: 0; padding-top: 0; }
+}
+@media (max-width: 520px) { .wrap { padding-inline: 18px; } }

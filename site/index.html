@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TekitUp</title>
+<meta name="description" content="TekitUp, fournisseur d'accès internet associatif basé à Mulhouse. Hébergement gratuit pour les étudiants d'Epitech.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tekitup.net/">
+<meta property="og:title" content="TekitUp, un vrai réseau internet pour apprendre">
+<meta property="og:description" content="Fournisseur d'accès internet associatif à Mulhouse. Hébergement gratuit pour les étudiants d'Epitech.">
+<meta property="og:image" content="https://tekitup.net/assets/apercu.png">
+<style>
+@font-face { font-family: Figtree; src: url(assets/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { color-scheme: light; --ink: #000; --soft: #555; --line: #ddd; --green: #007e37; }
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: #fff; color: var(--ink); font: 17px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+code { font: 0.94em ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 1; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-block: 10px; }
+.logo img { display: block; height: 36px; width: auto; }
+nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+nav a { color: var(--soft); font-size: 15px; line-height: 40px; text-decoration: none; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+nav .button, nav .button:hover { align-self: center; margin: 0; padding: 0 16px; color: #fff; line-height: 34px; text-decoration: none; }
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 56px 72px; }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.hero p { margin-top: 20px; max-width: 34em; color: var(--soft); font-size: 18px; }
+.button { display: inline-block; margin-top: 28px; padding: 12px 22px; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: #005e29; }
+
+.map { width: 100%; max-width: 430px; justify-self: center; }
+.map line { stroke: var(--green); stroke-width: 3; }
+.map circle { fill: #fff; stroke: var(--green); stroke-width: 4; }
+.map .core { fill: var(--green); }
+.map text { fill: var(--ink); font-size: 19px; font-weight: 650; }
+.map .role { fill: var(--soft); font-size: 14px; font-weight: 400; }
+
+section { border-top: 1px solid var(--line); padding-block: 56px; }
+section > .wrap { display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px 48px; }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+section p { max-width: 38em; }
+section p + p, dl + p, ul + p { margin-top: 16px; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; margin-top: 24px; }
+dt, dd { padding: 11px 0; border-top: 1px solid var(--line); }
+dt { padding-right: 40px; color: var(--soft); }
+
+.tools { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.tools a { font-size: 19px; font-weight: 650; }
+.tools span { display: block; margin-top: 4px; color: var(--soft); font-size: 16px; }
+
+.ix { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; margin-top: 28px; }
+.ix img { display: block; height: 50px; width: auto; max-width: 100%; margin-bottom: 12px; }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 24px; }
+
+@media (max-width: 760px) {
+  header { position: static; }
+  html { scroll-padding-top: 16px; }
+  .hero, section > .wrap { grid-template-columns: 1fr; }
+  .hero { padding-block: 36px 44px; gap: 36px; }
+  .map { max-width: 340px; }
+  section { padding-block: 40px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding-inline: 18px; }
+  nav { gap: 0 10px; }
+  .tools { grid-template-columns: 1fr; }
+  dl { grid-template-columns: 1fr; }
+  dt { padding-bottom: 0; }
+  dd { border: 0; padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/"><img src="assets/tekitup.png" alt="TekitUp" width="422" height="120"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#reseau">Réseau</a>
+      <a href="#outils">Outils</a>
+      <a href="#peering">Peering</a>
+      <a href="#association">Association</a>
+      <a class="button" href="https://panel.tekitup.net">Panel</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Un vrai réseau internet pour apprendre</h1>
+      <p>
+        TekitUp est un fournisseur d'accès internet associatif à Mulhouse.
+        Nous hébergeons gratuitement les projets des étudiants d'Epitech, sur
+        de véritables équipements, sans simulateur.
+      </p>
+      <a class="button" href="mailto:contact@tekitup.net">Nous écrire</a>
+    </div>
+
+    <!-- Les quatre sites sont placés selon leurs vraies coordonnées. -->
+    <svg class="map" viewBox="0 0 400 420" role="img" aria-label="Carte du réseau : Mulhouse, Paris, Düsseldorf et Marseille. Paris et Düsseldorf sont reliées entre elles, et chacune est reliée à Mulhouse et à Marseille.">
+      <line x1="80" y1="142" x2="221" y2="30"/>
+      <line x1="80" y1="142" x2="239" y2="195"/>
+      <line x1="221" y1="30" x2="239" y2="195"/>
+      <line x1="80" y1="142" x2="176" y2="396"/>
+      <line x1="221" y1="30" x2="176" y2="396"/>
+      <circle cx="80" cy="142" r="10"/>
+      <circle cx="221" cy="30" r="10"/>
+      <circle cx="176" cy="396" r="10"/>
+      <circle class="core" cx="239" cy="195" r="14"/>
+      <text x="66" y="100" text-anchor="middle">Paris</text>
+      <text class="role" x="66" y="119" text-anchor="middle">transit</text>
+      <text x="243" y="30">Düsseldorf</text>
+      <text class="role" x="243" y="49">transit et peering</text>
+      <text x="264" y="195">Mulhouse</text>
+      <text class="role" x="264" y="214">cœur de réseau</text>
+      <text x="198" y="395">Marseille</text>
+      <text class="role" x="198" y="413">site distant</text>
+    </svg>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p>
+        Des machines virtuelles avec adresses IPv4 et IPv6 publiques, pour
+        apprendre le routage, l'hébergement et l'administration système.
+        Chaque étudiant peut héberger ses projets et les rendre accessibles
+        depuis internet. L'usage est uniquement éducatif.
+      </p>
+    </div>
+  </section>
+
+  <section id="reseau">
+    <div class="wrap">
+      <h2>Réseau</h2>
+      <div>
+        <p>
+          Les services sont hébergés à Mulhouse. Paris et Düsseldorf assurent
+          la connectivité vers internet&nbsp;: si l'un des deux tombe, l'autre prend
+          le relais.
+        </p>
+        <dl>
+          <dt>ASN</dt>
+          <dd><a href="https://bgp.he.net/AS208674">AS208674</a></dd>
+          <dt>IPv4</dt>
+          <dd><code>191.96.88.0/24</code></dd>
+          <dt>IPv6</dt>
+          <dd><code>2a0c:b641:890::/44</code></dd>
+          <dt>Geofeed</dt>
+          <dd><a href="https://geofeed.tekitup.net/geofeed.txt">geofeed.tekitup.net</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="outils">
+    <div class="wrap">
+      <h2>Outils publics</h2>
+      <ul class="tools">
+        <li><a href="https://lg.tekitup.net">Looking glass</a><span>Routes BGP et traceroutes depuis nos routeurs</span></li>
+        <li><a href="https://weathermap.tekitup.net">Weathermap</a><span>Trafic de chaque lien, mis à jour chaque minute</span></li>
+        <li><a href="https://smokeping.tekitup.net">SmokePing</a><span>Latence et pertes vers les principaux réseaux</span></li>
+        <li><a href="https://status.tekitup.net">État des services</a><span>Disponibilité et incidents en cours</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="peering">
+    <div class="wrap">
+      <h2>Peering</h2>
+      <div>
+        <p>
+          Notre politique de peering est ouverte. Pour monter une session,
+          écrivez à <a href="mailto:noc@tekitup.net">noc@tekitup.net</a>. Nos
+          informations sont à jour sur
+          <a href="https://www.peeringdb.com/asn/208674">PeeringDB</a>.
+        </p>
+        <ul class="ix">
+          <li><img src="assets/locix.png" alt=""><a href="https://locix.online/">LocIX</a>, Düsseldorf</li>
+          <li><img src="assets/ixfabric.png" alt=""><a href="https://ixfabric.net/">ixFabric</a>, Düsseldorf</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="association">
+    <div class="wrap">
+      <h2>Association</h2>
+      <div>
+        <p>
+          TekitUp est une association à but non lucratif (loi de 1908, droit
+          local d'Alsace-Moselle), portée par et pour les étudiants d'Epitech
+          Mulhouse. Les services sont gratuits&nbsp;; l'association fonctionne grâce
+          à l'engagement bénévole de ses membres.
+        </p>
+        <p id="contact">
+          Une question&nbsp;? Écrivez à <a href="mailto:contact@tekitup.net">contact@tekitup.net</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TekitUp</span>
+    <a href="/mentions-legales.html">Mentions légales</a>
+    <a href="https://status.tekitup.net">État des services</a>
+  </div>
+</footer>
+
+</body>
+</html>
